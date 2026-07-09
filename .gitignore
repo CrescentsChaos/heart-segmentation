@@ -1,0 +1,9 @@
+/testing
+/training
+
+# model weights, SAM checkpoint, caches, predictions
+/checkpoints
+# python
+__pycache__/
+*.pyc
+*.pyo

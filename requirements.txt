@@ -1,0 +1,22 @@
+# Mamba-SAM for ACDC cardiac segmentation (LV / RV / MYO)
+# Install PyTorch with CUDA FIRST (matched to your CUDA toolkit), e.g. for CUDA 12.1:
+#   pip install torch==2.5.1 torchvision==0.20.1 torchaudio==2.5.1 \
+#       --index-url https://download.pytorch.org/whl/cu121
+#
+# Then install the rest:
+torch==2.5.1
+torchvision==0.20.1
+monai==1.4.0            # pin: MONAI >=1.6 forces torch>=2.8 (would break cu121 wheels)
+nibabel>=5.0
+scipy>=1.10
+numpy>=1.24
+einops>=0.7
+segment-anything==1.0  # frozen SAM ViT-B image encoder
+tqdm>=4.65
+matplotlib>=3.7        # optional: inference overlay previews
+
+# OPTIONAL (Linux / WSL only): the fused Mamba CUDA kernel. NOT required and NOT
+# installable on native Windows. When absent, a verified pure-PyTorch selective
+# scan is used automatically.
+# mamba-ssm>=2.0
+# causal-conv1d>=1.2
